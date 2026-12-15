@@ -1,0 +1,35 @@
+# Duels configuration. Messages use MiniMessage: https://docs.advntr.dev/minimessage/format.html
+prefix: "<dark_gray>[<gradient:#ff5f6d:#ffc371>Duels</gradient>]</dark_gray> "
+
+# Set in-game with /duels setlobby. Players return here after a match.
+lobby: ""
+
+request-expire-seconds: 60
+countdown-seconds: 3
+round-end-delay-seconds: 3
+summary-expire-minutes: 5
+
+# Time limit choices shown in the duel GUI (seconds, 0 = off).
+time-limits: [0, 180, 300, 600]
+
+# Commands allowed during a match (first word, without the slash).
+command-whitelist: [msg, tell, w, r, reply, forfeit, ping]
+
+mechanics:
+  bow-boost:
+    enabled: true
+    # Apply to players who are not in a match (e.g. lobby practice).
+    outside-matches: true
+    # Only boost when the bow has Punch.
+    require-punch: false
+    # 1.0 = vanilla arrow damage.
+    self-damage-multiplier: 1.0
+  shield-stun:
+    enabled: true
+    outside-matches: true
+    # Ticks after the shield break in which the follow-up hit counts as a stun.
+    window-ticks: 2
+    # How high (in blocks) the stun pops the defender.
+    launch-height: 0.8
+    # A hit only counts if attack charge is below this (0.848 = vanilla "not fully charged" threshold).
+    max-charge: 0.848

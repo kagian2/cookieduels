@@ -1,0 +1,37 @@
+name: Duels
+version: '${version}'
+main: dev.duels.DuelsPlugin
+api-version: '1.21.11'
+description: MCTiers-style duels with editable kits, rounds, bow boosting and shield stuns.
+softdepend: [PlaceholderAPI]
+
+commands:
+  duel:
+    description: Challenge a player to a duel, or accept/deny a request.
+    usage: /duel <player> | accept <player> | deny <player>
+  forfeit:
+    description: Forfeit your current match.
+  kit:
+    description: Create and edit kits (admin).
+    permission: duels.admin
+  layout:
+    description: Rearrange your personal layout for a kit.
+    usage: /layout [kit] | save | cancel | reset <kit>
+  arena:
+    description: Manage arenas (admin).
+    permission: duels.admin
+  party:
+    description: Party commands.
+    aliases: [p]
+  spectate:
+    description: Spectate a match.
+    aliases: [spec]
+  stats:
+    description: View duel stats.
+  duels:
+    description: Duels admin and utility commands.
+
+permissions:
+  duels.admin:
+    description: Manage kits, arenas and matches.
+    default: op
