@@ -3,8 +3,8 @@ plugins {
     id("xyz.jpenilla.run-paper") version "3.0.2"
 }
 
-group = "dev.duels"
-version = "1.0.0"
+group = "dev.cookieduels"
+version = "1.1.0"
 
 repositories {
     mavenCentral()
@@ -32,7 +32,7 @@ tasks.processResources {
 }
 
 tasks.jar {
-    archiveBaseName.set("Duels")
+    archiveBaseName.set("CookieDuels")
 }
 
 tasks.runServer {

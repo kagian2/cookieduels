@@ -1,5 +1,5 @@
-# Duels configuration. Messages use MiniMessage: https://docs.advntr.dev/minimessage/format.html
-prefix: "<dark_gray>[<gradient:#ff5f6d:#ffc371>Duels</gradient>]</dark_gray> "
+# CookieDuels configuration. Messages use MiniMessage: https://docs.advntr.dev/minimessage/format.html
+prefix: "<dark_gray>[<gradient:#FFC24B:#B7FF3A>CookieDuels</gradient>]</dark_gray> "
 
 # Set in-game with /duels setlobby. Players return here after a match.
 lobby: ""

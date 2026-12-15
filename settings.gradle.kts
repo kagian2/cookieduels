@@ -1,1 +1,1 @@
-rootProject.name = "duels"
+rootProject.name = "cookieduels"

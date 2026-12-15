@@ -1,4 +1,6 @@
-# Duels
+<p align="center"><img src="assets/banner.png" alt="CookieDuels" width="100%"></p>
+
+# CookieDuels
 
 A Paper 1.21.11 duels plugin built around the MCTiers gamemodes. Ops edit every kit in-game, players pick the kit, rounds, arena and time limit from a chest GUI, and every match ends with a clickable inventory summary.
 
@@ -15,6 +17,8 @@ A Paper 1.21.11 duels plugin built around the MCTiers gamemodes. Ops edit every 
 - **Arenas:** build or paste them however you like, then register them with a wand. Every block change (building, explosions, liquids, fire, pistons) is recorded and restored.
 - **Also:** parties (team duels, party FFA and split), spectating, per-kit stats with win streaks, `/forfeit`, and SQLite storage. Inventories are restored even after a crash.
 
+> Upgrading from v1.0.0 (named "Duels")? Your `plugins/Duels` folder is moved to `plugins/CookieDuels` automatically on first start.
+
 ## Requirements
 
 - Paper 1.21.11
@@ -22,7 +26,7 @@ A Paper 1.21.11 duels plugin built around the MCTiers gamemodes. Ops edit every 
 
 ## Install
 
-1. Download `Duels-1.0.0.jar` from the [latest release](../../releases/latest).
+1. Download `CookieDuels-1.1.0.jar` from the [latest release](../../releases/latest).
 2. Drop it in your server's `plugins/` folder and restart.
 3. Set it up in-game:
 
@@ -50,7 +54,7 @@ Your arena is now ready, so `/duel <player>` works.
 | `/stats [player]` | Per-kit wins, losses, K/D and streaks |
 | `/kit ...` | **Admin.** Create, edit, configure, rename, delete or give kits |
 | `/arena ...` | **Admin.** wand, create, setregion, setspawn, kits, toggle, tp, list, delete |
-| `/duels setlobby\|reload\|matches\|end <player>` | **Admin.** Server tools |
+| `/duels setlobby\|reload\|matches\|end <player>` | **Admin.** Server tools (aliases: `/cookieduels`, `/cd`) |
 
 Permission: `duels.admin` (default: op).
 
@@ -74,7 +78,7 @@ The kit also stores its effects and a "summary counter" item, for example a spla
 
 ## Configuration
 
-`plugins/Duels/config.yml` holds the countdown, round delay, time-limit choices, the in-match command whitelist, and the bow-boost and shield-stun settings:
+`plugins/CookieDuels/config.yml` holds the countdown, round delay, time-limit choices, the in-match command whitelist, and the bow-boost and shield-stun settings:
 
 ```yaml
 mechanics:
@@ -94,8 +98,8 @@ mechanics:
 ## Building from source
 
 ```
-git clone https://github.com/kagian2/duels
-cd duels
+git clone https://github.com/kagian2/cookieduels
+cd cookieduels
 ./gradlew build        # jar in build/libs/
 ./gradlew runServer    # local Paper 1.21.11 test server
 ```

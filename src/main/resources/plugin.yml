@@ -1,6 +1,6 @@
-name: Duels
+name: CookieDuels
 version: '${version}'
-main: dev.duels.DuelsPlugin
+main: dev.cookieduels.CookieDuelsPlugin
 api-version: '1.21.11'
 description: MCTiers-style duels with editable kits, rounds, bow boosting and shield stuns.
 softdepend: [PlaceholderAPI]
@@ -29,7 +29,8 @@ commands:
   stats:
     description: View duel stats.
   duels:
-    description: Duels admin and utility commands.
+    aliases: [cookieduels, cd]
+    description: CookieDuels admin and utility commands.
 
 permissions:
   duels.admin:
