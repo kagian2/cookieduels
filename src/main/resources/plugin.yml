@@ -3,7 +3,7 @@ version: '${version}'
 main: dev.cookieduels.CookieDuelsPlugin
 api-version: '1.21.11'
 description: MCTiers-style duels with editable kits, rounds, bow boosting and shield stuns.
-softdepend: [PlaceholderAPI]
+softdepend: [PlaceholderAPI, floodgate, Geyser-Spigot]
 
 commands:
   duel:
@@ -28,6 +28,18 @@ commands:
     aliases: [spec]
   stats:
     description: View duel stats.
+  queue:
+    description: Join the ranked matchmaking queue.
+    aliases: [q, ranked]
+    usage: /queue [kit] | leave
+  tournament:
+    description: Create, join or run a tournament.
+    aliases: [tourney, to]
+    usage: /tournament create <kit> [bo3] | join | start | leave | info
+  leaderboard:
+    description: View ranked leaderboards.
+    aliases: [lb, top]
+    usage: /leaderboard [kit]
   duels:
     aliases: [cookieduels, cd]
     description: CookieDuels admin and utility commands.

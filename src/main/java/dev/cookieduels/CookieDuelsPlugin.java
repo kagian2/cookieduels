@@ -11,13 +11,18 @@ import dev.cookieduels.kit.LayoutManager;
 import dev.cookieduels.match.MatchListener;
 import dev.cookieduels.match.MatchManager;
 import dev.cookieduels.match.SummaryManager;
+import dev.cookieduels.combat.CombatManager;
+import dev.cookieduels.hud.ScoreboardManager;
 import dev.cookieduels.mechanics.BowBoostListener;
 import dev.cookieduels.mechanics.ShieldStunListener;
 import dev.cookieduels.party.PartyManager;
+import dev.cookieduels.queue.QueueManager;
+import dev.cookieduels.rank.EloManager;
 import dev.cookieduels.spectate.SpectateManager;
 import dev.cookieduels.stats.StatsManager;
 import dev.cookieduels.storage.Database;
 import dev.cookieduels.storage.RestoreManager;
+import dev.cookieduels.tournament.TournamentManager;
 import dev.cookieduels.util.Ser;
 import dev.cookieduels.util.Text;
 import org.bukkit.Bukkit;
@@ -40,6 +45,11 @@ public final class CookieDuelsPlugin extends JavaPlugin {
     private PartyManager parties;
     private DuelRequestManager requests;
     private SpectateManager spectate;
+    private EloManager elo;
+    private QueueManager queue;
+    private TournamentManager tournaments;
+    private CombatManager combat;
+    private ScoreboardManager scoreboard;
 
     @Override
     public void onEnable() {
@@ -60,9 +70,15 @@ public final class CookieDuelsPlugin extends JavaPlugin {
         matches = new MatchManager(this);
         summaries = new SummaryManager(this);
         stats = new StatsManager(this);
+        elo = new EloManager(this);
         parties = new PartyManager(this);
         requests = new DuelRequestManager(this);
         spectate = new SpectateManager(this);
+        tournaments = new TournamentManager(this);
+        queue = new QueueManager(this);
+        combat = new CombatManager(this);
+        scoreboard = new ScoreboardManager(this);
+        scoreboard.start();
 
         var pm = Bukkit.getPluginManager();
         pm.registerEvents(new MenuListener(), this);
@@ -70,6 +86,7 @@ public final class CookieDuelsPlugin extends JavaPlugin {
         pm.registerEvents(new ArenaListener(this), this);
         pm.registerEvents(new BowBoostListener(this), this);
         pm.registerEvents(new ShieldStunListener(this), this);
+        pm.registerEvents(combat, this);
 
         register("duel", new DuelCommand(this));
         register("forfeit", new ForfeitCommand(this));
@@ -80,6 +97,9 @@ public final class CookieDuelsPlugin extends JavaPlugin {
         register("spectate", new SpectateCommand(this));
         register("stats", new StatsCommand(this));
         register("duels", new DuelsCommand(this));
+        register("queue", new QueueCommand(this));
+        register("tournament", new TournamentCommand(this));
+        register("leaderboard", new LeaderboardCommand(this));
 
         // /reload or late enable: pick up players already online.
         for (Player p : Bukkit.getOnlinePlayers()) {
@@ -106,9 +126,11 @@ public final class CookieDuelsPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (scoreboard != null) scoreboard.shutdown();
         if (matches != null) matches.shutdown();
         if (spectate != null) spectate.shutdown();
         if (edits != null) edits.shutdown();
+        if (combat != null) combat.clear();
         if (db != null) db.close();
     }
 
@@ -141,4 +163,9 @@ public final class CookieDuelsPlugin extends JavaPlugin {
     public PartyManager parties() { return parties; }
     public DuelRequestManager requests() { return requests; }
     public SpectateManager spectate() { return spectate; }
+    public EloManager elo() { return elo; }
+    public QueueManager queue() { return queue; }
+    public TournamentManager tournaments() { return tournaments; }
+    public CombatManager combat() { return combat; }
+    public ScoreboardManager scoreboard() { return scoreboard; }
 }

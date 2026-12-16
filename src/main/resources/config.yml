@@ -12,6 +12,29 @@ summary-expire-minutes: 5
 # Time limit choices shown in the duel GUI (seconds, 0 = off).
 time-limits: [0, 180, 300, 600]
 
+# Ranked matchmaking (/queue). No lobby needed: players are pulled from anywhere into a free arena.
+queue:
+  first-to: 1      # rounds per ranked match (1 = Bo1, 2 = Bo3, ...)
+  time-limit: 0    # per-round seconds, 0 = none
+ranked:
+  start-rating: 1000
+  k-factor: 32     # how much a single result moves elo
+
+# Single-elimination tournaments (/tournament).
+tournament:
+  default-first-to: 2   # 2 = Best of 3
+  time-limit: 0
+
+# Combat feel.
+combat:
+  hit-sounds: true
+  damage-indicators: true   # floating damage numbers
+  combo-messages: true      # a title every 5 hits
+
+# In-match sidebar scoreboard.
+scoreboard:
+  enabled: true
+
 # Commands allowed during a match (first word, without the slash).
 command-whitelist: [msg, tell, w, r, reply, forfeit, ping]
 

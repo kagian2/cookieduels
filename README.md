@@ -15,6 +15,10 @@ A Paper 1.21.11 duels plugin built around the MCTiers gamemodes. Ops edit every 
 - **Bow boosting:** vanilla self-hit knockback, made reliable. The plugin traces the arrow against the shooter's hitbox one tick ahead, so boosts never silently miss.
 - **Shield stuns:** after an axe disables a shield, an uncharged hit within 2 ticks pops the defender 0.8 blocks up. Both numbers are configurable.
 - **Arenas:** build or paste them however you like, then register them with a wand. Every block change (building, explosions, liquids, fire, pistons) is recorded and restored.
+- **Ranked queue + Elo:** `/queue` opens a kit picker (or `/queue <kit>`) and matches you with the closest-rated opponent on any free arena — no lobby needed, you're pulled in from wherever you are and returned afterwards. Per-kit Elo with an MCTiers-style HT1–LT5 ladder; `/leaderboard` and `/top <kit>` show the rankings.
+- **Tournaments:** `/tournament create <kit> [bo3]`, players `/tournament join`, host `/tournament start`. Single elimination with byes, auto-advancing rounds, walkovers for offline players, and a server-wide champion announcement. `/tournament info` shows the bracket.
+- **Combat feel:** floating damage numbers, hit sounds that rise with your combo, a combo title every 5 hits, and a live sidebar scoreboard (kit, round, score, opponent HP, your CPS and combo, and your ranked Elo).
+- **Crossplay-friendly:** every clickable prompt has a typable fallback and all menus are chest GUIs, so Bedrock players on Geyser/Floodgate can use everything.
 - **Also:** parties (team duels, party FFA and split), spectating, per-kit stats with win streaks, `/forfeit`, and SQLite storage. Inventories are restored even after a crash.
 
 > Upgrading from v1.0.0 (named "Duels")? Your `plugins/Duels` folder is moved to `plugins/CookieDuels` automatically on first start.
@@ -26,7 +30,7 @@ A Paper 1.21.11 duels plugin built around the MCTiers gamemodes. Ops edit every 
 
 ## Install
 
-1. Download `CookieDuels-1.1.0.jar` from the [latest release](../../releases/latest).
+1. Download `CookieDuels-1.2.0.jar` from the [latest release](../../releases/latest).
 2. Drop it in your server's `plugins/` folder and restart.
 3. Set it up in-game:
 

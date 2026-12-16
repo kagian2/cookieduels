@@ -59,6 +59,9 @@ public final class Match {
     private final Set<UUID> spectators = new HashSet<>();
     private final List<BukkitTask> tasks = new ArrayList<>();
 
+    private boolean ranked;
+    private java.util.function.BiConsumer<Match, Team> onEnd;
+
     Match(CookieDuelsPlugin pl, Kit kit, Arena arena, List<List<Player>> teamPlayers, int firstTo, int timeLimit) {
         this.pl = pl;
         this.kit = kit;
@@ -77,6 +80,10 @@ public final class Match {
     public UUID id() { return id; }
     public Kit kit() { return kit; }
     public Arena arena() { return arena; }
+    public boolean ranked() { return ranked; }
+    public Match ranked(boolean r) { this.ranked = r; return this; }
+    public Match onEnd(java.util.function.BiConsumer<Match, Team> cb) { this.onEnd = cb; return this; }
+    public int timeLimit() { return timeLimit; }
     public State state() { return state; }
     public int round() { return round; }
     public int firstTo() { return firstTo; }
@@ -372,6 +379,20 @@ public final class Match {
             }
         }
 
+        if (!cancelled && winner != null && ranked && teams.size() == 2
+                && teams.get(0).members.size() == 1 && teams.get(1).members.size() == 1) {
+            UUID w = winner.members.get(0);
+            UUID l = (winner == teams.get(0) ? teams.get(1) : teams.get(0)).members.get(0);
+            pl.elo().recordMatch(w, l, kit.name()).thenAccept(res -> Bukkit.getScheduler().runTask(pl, () -> {
+                if (res == null) return;
+                Player wp = Bukkit.getPlayer(w), lp = Bukkit.getPlayer(l);
+                if (wp != null) Text.send(wp, "<green>Ranked <gray>» <white>+" + res[2] + "</white> elo → <white>" + res[0]
+                        + "</white> " + dev.cookieduels.rank.EloManager.tier(res[0]));
+                if (lp != null) Text.send(lp, "<red>Ranked <gray>» <white>" + res[3] + "</white> elo → <white>" + res[1]
+                        + "</white> " + dev.cookieduels.rank.EloManager.tier(res[1]));
+            }));
+        }
+
         for (UUID u : participants()) {
             pl.matches().unregister(u);
             if (quit.contains(u)) continue; // their restore row stays and is applied when they rejoin
@@ -385,6 +406,12 @@ public final class Match {
 
         if (!cancelled) pl.summaries().publish(this, winner, snapshots, audience);
         else broadcastTo(audience, "<red>The match was cancelled.");
+
+        if (onEnd != null) {
+            java.util.function.BiConsumer<Match, Team> cb = onEnd;
+            onEnd = null;
+            Bukkit.getScheduler().runTask(pl, () -> cb.accept(this, cancelled ? null : winner));
+        }
     }
 
     private List<UUID> audienceIds() {

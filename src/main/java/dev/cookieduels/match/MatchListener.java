@@ -138,6 +138,10 @@ public final class MatchListener implements Listener {
         pl.spectate().handleQuit(p);
         pl.requests().handleQuit(p);
         pl.parties().handleQuit(p);
+        pl.queue().handleQuit(p);
+        pl.tournaments().handleQuit(p);
+        pl.combat().handleQuit(p);
+        pl.scoreboard().handleQuit(p);
         pl.layouts().unload(p.getUniqueId());
     }
 
