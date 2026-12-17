@@ -1,4 +1,8 @@
 # CookieDuels configuration. Messages use MiniMessage: https://docs.advntr.dev/minimessage/format.html
+
+# Brand/server name shown in the scoreboard title and help headers.
+name: "CookieDuels"
+# Chat prefix on plugin messages (MiniMessage). Set it to your own branding.
 prefix: "<dark_gray>[<gradient:#FFC24B:#B7FF3A>CookieDuels</gradient>]</dark_gray> "
 
 # Set in-game with /duels setlobby. Players return here after a match.
@@ -30,6 +34,10 @@ combat:
   hit-sounds: true
   damage-indicators: true   # floating damage numbers
   combo-messages: true      # a title every 5 hits
+  # Hit invincibility window, in ticks, for players IN a match (vanilla is 20 = ~0.5s of iframes).
+  # 0 removes the invincibility period entirely so every clean hit lands - combos and shield
+  # stuns register properly. Raise it (e.g. 5) if that feels too fast. Only affects match players.
+  no-damage-ticks: 0
 
 # In-match sidebar scoreboard.
 scoreboard:

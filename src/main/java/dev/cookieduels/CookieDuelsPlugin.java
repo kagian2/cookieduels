@@ -56,6 +56,7 @@ public final class CookieDuelsPlugin extends JavaPlugin {
         migrateOldDataFolder();
         saveDefaultConfig();
         Text.setPrefix(getConfig().getString("prefix", ""));
+        Text.setName(getConfig().getString("name", "CookieDuels"));
         getDataFolder().mkdirs();
 
         db = new Database(getLogger());
@@ -137,6 +138,7 @@ public final class CookieDuelsPlugin extends JavaPlugin {
     public void reload() {
         reloadConfig();
         Text.setPrefix(getConfig().getString("prefix", ""));
+        Text.setName(getConfig().getString("name", "CookieDuels"));
     }
 
     /** In a match, editing a kit/layout, or spectating. */

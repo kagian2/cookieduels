@@ -105,7 +105,8 @@ public final class ScoreboardManager {
 
         Board() {
             sb = Bukkit.getScoreboardManager().getNewScoreboard();
-            obj = sb.registerNewObjective("cdhud", Criteria.DUMMY, Text.mm("<gradient:#FFC24B:#B7FF3A><b>COOKIEDUELS</b></gradient>"));
+            obj = sb.registerNewObjective("cdhud", Criteria.DUMMY, Text.mm("<gradient:#FFC24B:#B7FF3A><b>"
+                    + Text.esc(Text.name().toUpperCase(java.util.Locale.ROOT)) + "</b></gradient>"));
             obj.setDisplaySlot(DisplaySlot.SIDEBAR);
         }
 

@@ -25,7 +25,7 @@ public final class DuelsCommand extends BaseCommand {
             return;
         }
         if (!sender.hasPermission("duels.admin")) {
-            Text.send(sender, "<yellow>CookieDuels: <gray>/duel <player>, /layout, /party, /spectate <player>, /stats");
+            Text.send(sender, "<yellow>" + Text.esc(Text.name()) + ": <gray>/duel <player>, /layout, /party, /spectate <player>, /stats");
             return;
         }
         if (args.length == 0) { help(sender); return; }
@@ -71,7 +71,7 @@ public final class DuelsCommand extends BaseCommand {
     }
 
     private void help(CommandSender s) {
-        Text.send(s, "<yellow>CookieDuels admin:\n<gray>/duels setlobby\n<gray>/duels reload\n<gray>/duels matches\n<gray>/duels end <player>\n"
+        Text.send(s, "<yellow>" + Text.esc(Text.name()) + " admin:\n<gray>/duels setlobby\n<gray>/duels reload\n<gray>/duels matches\n<gray>/duels end <player>\n"
                 + "<gray>/kit <dark_gray>- kit editor, <gray>/arena <dark_gray>- arena setup");
     }
 

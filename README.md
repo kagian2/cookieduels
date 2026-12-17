@@ -30,7 +30,7 @@ A Paper 1.21.11 duels plugin built around the MCTiers gamemodes. Ops edit every 
 
 ## Install
 
-1. Download `CookieDuels-1.2.0.jar` from the [latest release](../../releases/latest).
+1. Download `CookieDuels-1.3.0.jar` from the [latest release](../../releases/latest).
 2. Drop it in your server's `plugins/` folder and restart.
 3. Set it up in-game:
 
@@ -82,9 +82,15 @@ The kit also stores its effects and a "summary counter" item, for example a spla
 
 ## Configuration
 
-`plugins/CookieDuels/config.yml` holds the countdown, round delay, time-limit choices, the in-match command whitelist, and the bow-boost and shield-stun settings:
+`plugins/CookieDuels/config.yml` holds the brand name/prefix, the countdown, round delay, time-limit choices, the in-match command whitelist, combat feel, and the bow-boost and shield-stun settings:
 
 ```yaml
+name: "CookieDuels"   # scoreboard title + help headers
+prefix: "..."         # chat prefix on plugin messages (MiniMessage)
+
+combat:
+  no-damage-ticks: 0  # hit iframes for match players (vanilla 20); 0 removes the invincibility period
+
 mechanics:
   bow-boost:
     enabled: true

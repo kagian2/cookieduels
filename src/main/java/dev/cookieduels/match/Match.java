@@ -205,6 +205,8 @@ public final class Match {
         for (Material m : COOLDOWN_ITEMS) p.setCooldown(m, 0);
         p.setFireTicks(0);
         p.setFreezeTicks(0);
+        p.setMaximumNoDamageTicks(pl.getConfig().getInt("combat.no-damage-ticks", 0));
+        p.setNoDamageTicks(0);
         p.setFallDistance(0);
         p.setVelocity(new Vector());
         p.setArrowsInBody(0);
@@ -353,6 +355,7 @@ public final class Match {
     }
 
     private void restore(Player p) {
+        p.setMaximumNoDamageTicks(20); // back to vanilla iframes outside the match
         PlayerState st = saved.get(p.getUniqueId());
         if (st != null) st.apply(p, pl.lobby(), true);
         else {

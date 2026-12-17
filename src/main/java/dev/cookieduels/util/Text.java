@@ -12,10 +12,16 @@ import java.util.Locale;
 public final class Text {
     private static final MiniMessage MM = MiniMessage.miniMessage();
     private static String prefix = "";
+    private static String name = "CookieDuels";
 
     private Text() {}
 
     public static void setPrefix(String p) { prefix = p == null ? "" : p; }
+
+    public static void setName(String n) { name = (n == null || n.isBlank()) ? "CookieDuels" : n; }
+
+    /** Configurable brand/server name (config: name). */
+    public static String name() { return name; }
 
     public static Component mm(String s) { return MM.deserialize(s); }
 
